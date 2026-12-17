@@ -32,7 +32,7 @@ const cairoTodayKey=()=>cairoDateKey(new Date());
 const cairoMidnightUtc=(day:string)=>{const [year,month,date]=day.split('-').map(Number),target=Date.UTC(year,month-1,date);let guess=target;const formatter=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});for(let i=0;i<3;i++){const parts=Object.fromEntries(formatter.formatToParts(new Date(guess)).map(p=>[p.type,p.value]));const local=Date.UTC(Number(parts.year),Number(parts.month)-1,Number(parts.day),Number(parts.hour),Number(parts.minute),Number(parts.second));guess+=target-local}return new Date(guess)};
 const nextDateKey=(day:string)=>{const next=new Date(`${day}T00:00:00Z`);next.setUTCDate(next.getUTCDate()+1);return next.toISOString().slice(0,10)};
 // موعد انتهاء فترة التشغيل. يمكن تغييره من متغير البيئة NEXT_PUBLIC_SERVICE_DEADLINE (صيغة ISO) دون تعديل الكود.
-const serviceDeadline=new Date(process.env.NEXT_PUBLIC_SERVICE_DEADLINE||'2026-12-20T23:59:59+02:00').getTime();
+const serviceDeadline=new Date(process.env.NEXT_PUBLIC_SERVICE_DEADLINE||'2026-12-18T23:59:59+02:00').getTime();
 const countdownParts=(ms:number)=>{const t=Math.max(0,Math.floor(ms/1000));return{days:Math.floor(t/86400),hours:Math.floor(t%86400/3600),minutes:Math.floor(t%3600/60),seconds:t%60}};
 const addDays=(day:string,days:number)=>{const d=new Date(`${day}T12:00:00Z`);d.setUTCDate(d.getUTCDate()+days);return d.toISOString().slice(0,10)};
 
